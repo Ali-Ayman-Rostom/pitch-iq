@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-forest: #0a1810;
+    --card-midnight: #111c15;
+    --border-chalk: rgba(255, 255, 255, 0.11);
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-crimson: #ef4444;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-forest);
+    color: #f1f5f9;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
+/* Press Start 2P reserved strictly for headers, logos, and retro badges */
+.font-pixel {
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+.font-display {
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm, spacious deep forest stadium background with subtle pixel grid */
+.stadium-bg {
+  background-color: #0a1810;
+  background-image:
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(16, 185, 129, 0.11), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Flat, spacious Modern-Retro card with crisp 1px chalk border */
+.glass-card,
+.pixel-card {
+  background: #111c15;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 rgba(4, 10, 6, 0.55);
+}
+
+/* Clean Modern-Retro flat button with subtle press-down feel */
+.pixel-btn {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 rgba(4, 10, 6, 0.65);
+  transition: transform 90ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 rgba(4, 10, 6, 0.65);
+}
+
+.pixel-btn-green {
+  background-color: #10b981;
+  border-color: #34d399;
+  color: #04130b;
+}
+
+.pixel-btn-green:hover:not(:disabled) {
+  background-color: #34d399;
+}
+
+.pixel-btn-amber {
+  background-color: #f59e0b;
+  border-color: #fbbf24;
+  color: #181002;
+}
+
+.pixel-btn-amber:hover:not(:disabled) {
+  background-color: #fbbf24;
+}
+
+.pixel-btn-red {
+  background-color: #ef4444;
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+.pixel-btn-red:hover:not(:disabled) {
+  background-color: #f87171;
+}
+
+.pixel-btn-dark {
+  background-color: #16241b;
+  border-color: rgba(255, 255, 255, 0.13);
+  color: #e2e8f0;
+}
+
+.pixel-btn-dark:hover:not(:disabled) {
+  background-color: #1c2e22;
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #ffffff;
+}
+
+/* Clean recessed stat readout box */
+.led-box {
+  background: #0b140e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+/* Smooth, understated micro-interactions */
+@keyframes cardSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFlipIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes streakPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes popBadge {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-card-slide {
+  animation: cardSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-flip {
+  animation: cardFlipIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-shake {
+  animation: wrongShake 0.32s ease-in-out both;
+}
+
+.animate-streak-pulse {
+  animation: streakPulse 1.6s infinite;
+}
+
+.animate-pop {
+  animation: popBadge 0.22s ease-out both;
+}
