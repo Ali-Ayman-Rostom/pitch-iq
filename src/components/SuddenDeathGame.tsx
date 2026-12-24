@@ -252,10 +252,22 @@ export function SuddenDeathGame({ difficulty, league, onFinish }: SuddenDeathGam
       {/* Trivia Card */}
       <div
         key={current.id}
-        className={`glass-card rounded-3xl p-5 sm:p-7 animate-card-flip ${
-          isAnswered && !isCorrect ? 'animate-shake' : ''
+        className={`glass-card relative rounded-3xl p-5 sm:p-7 animate-card-flip ${
+          isAnswered && isCorrect
+            ? 'animate-correct-pulse border-emerald-500/70'
+            : isAnswered && !isCorrect
+              ? 'animate-shake border-red-500/70'
+              : ''
         }`}
       >
+        {isAnswered && isCorrect && lastPoints > 0 && (
+          <div
+            aria-live="polite"
+            className="pointer-events-none absolute top-4 right-5 z-20 rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-1 font-mono-num text-sm font-extrabold text-emerald-300 animate-float-score"
+          >
+            +{lastPoints} pts{streak >= 2 ? ` · 🔥${streak}` : ''}
+          </div>
+        )}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/15 px-2.5 py-1 text-[11px] font-bold tracking-wider text-rose-300 uppercase">

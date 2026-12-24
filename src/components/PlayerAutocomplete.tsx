@@ -25,6 +25,8 @@ export function PlayerAutocomplete({
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [highlightIdx, setHighlightIdx] = useState(0);
+  const [openUpward, setOpenUpward] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -32,6 +34,13 @@ export function PlayerAutocomplete({
       inputRef.current?.focus();
     }
   }, [autoFocus, disabled]);
+
+  const updateDirection = () => {
+    const rect = wrapperRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const spaceBelow = window.innerHeight - rect.bottom;
+    setOpenUpward(spaceBelow < 240 && rect.top > spaceBelow);
+  };
 
   const excludedNorm = useMemo(
     () => new Set(excludeGuesses.map((g) => normalizeName(g))),
@@ -89,7 +98,7 @@ export function PlayerAutocomplete({
   };
 
   return (
-    <div className="relative">
+    <div ref={wrapperRef} className="relative">
       <form onSubmit={handleSubmit} className="flex gap-2">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -100,15 +109,19 @@ export function PlayerAutocomplete({
             disabled={disabled}
             onChange={(e) => {
               setQuery(e.target.value);
+              updateDirection();
               setOpen(true);
               setHighlightIdx(0);
             }}
-            onFocus={() => setOpen(true)}
+            onFocus={() => {
+              updateDirection();
+              setOpen(true);
+            }}
             onBlur={() => window.setTimeout(() => setOpen(false), 160)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
             autoComplete="off"
-            className="w-full rounded-lg border border-white/15 bg-[#0b140e] py-2.5 pr-4 pl-10 text-sm font-medium text-white placeholder-slate-500 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-50"
+            className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0b150f] py-2.5 pr-4 pl-10 text-sm font-medium text-white placeholder-slate-500 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-50"
           />
         </div>
         <button
@@ -124,7 +137,9 @@ export function PlayerAutocomplete({
       {open && suggestions.length > 0 && !disabled && (
         <ul
           role="listbox"
-          className="absolute right-0 left-0 z-50 mt-1.5 max-h-60 overflow-y-auto rounded-lg border border-emerald-500/40 bg-[#0d1912] shadow-2xl"
+          className={`absolute right-0 left-0 z-50 max-h-56 overflow-y-auto rounded-lg border border-emerald-500/45 bg-[#0d1a12] shadow-2xl ${
+            openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
+          }`}
         >
           {suggestions.map((name, idx) => (
             <li key={name}>
@@ -134,7 +149,7 @@ export function PlayerAutocomplete({
                   e.preventDefault();
                   submitValue(name);
                 }}
-                className={`flex w-full items-center justify-between px-3.5 py-2.5 text-left text-sm font-medium transition cursor-pointer ${
+                className={`flex min-h-[44px] w-full items-center justify-between px-3.5 py-2.5 text-left text-sm font-medium transition cursor-pointer ${
                   idx === highlightIdx
                     ? 'bg-emerald-500/20 text-emerald-300'
                     : 'text-slate-200 hover:bg-white/[0.05]'

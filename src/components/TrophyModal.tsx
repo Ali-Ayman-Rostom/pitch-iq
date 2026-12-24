@@ -52,14 +52,14 @@ export function TrophyModal({ open, onClose, stats }: TrophyModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-xs sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Player Profile and Trophy Cabinet"
     >
       <div
-        className="pixel-card max-h-[88vh] w-full max-w-2xl overflow-y-auto p-5 sm:p-6 animate-pop"
+        className="pixel-card max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-b-none p-5 sm:rounded-xl sm:p-6 animate-modal-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

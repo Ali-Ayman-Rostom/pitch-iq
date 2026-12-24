@@ -17,11 +17,11 @@
     min-height: 100vh;
     overflow-x: hidden;
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 }
 
-/* Press Start 2P reserved strictly for headers, logos, and retro badges */
+/* Display/arcade font strictly for main logo, big mode titles, and rank badges */
 .font-pixel {
   font-family: 'Press Start 2P', ui-monospace, monospace;
   letter-spacing: 0.04em;
@@ -32,42 +32,89 @@
   letter-spacing: -0.02em;
 }
 
+/* Tabular monospace for all scores, timers, streaks, and stat numbers */
 .font-mono-num {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Calm, spacious deep forest stadium background with subtle pixel grid */
+/* Dark-forest stadium backdrop with faint mowed-pitch stripes & crisp dot-grid (~3-4% opacity) */
 .stadium-bg {
   background-color: #0a1810;
   background-image:
-    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(16, 185, 129, 0.11), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
+    radial-gradient(ellipse 70% 38% at 50% -4%, rgba(16, 185, 129, 0.14), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 64px,
+      transparent 64px,
+      transparent 128px
+    );
+  background-size: 100% 100%, 24px 24px, 128px 100%;
 }
 
-/* Flat, spacious Modern-Retro card with crisp 1px chalk border */
+/* Layered elevation cards: crisp border, subtle inner top highlight, soft drop shadow */
 .glass-card,
 .pixel-card {
-  background: #111c15;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  box-shadow: 0 4px 0 rgba(4, 10, 6, 0.55);
+  background: linear-gradient(180deg, #132018 0%, #101b14 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 10px 28px -12px rgba(0, 0, 0, 0.65),
+    0 3px 0 rgba(4, 10, 6, 0.55);
 }
 
-/* Clean Modern-Retro flat button with subtle press-down feel */
+.mode-card-hover {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.mode-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 14px 32px -12px rgba(16, 185, 129, 0.22),
+    0 4px 0 rgba(4, 10, 6, 0.65);
+}
+
+.mode-card-hover:active {
+  transform: translateY(1px);
+}
+
+/* Golden Stadium-Ticket featured banner */
+.ticket-banner {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, #111d15 48%, rgba(16, 185, 129, 0.09) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  border-top-color: rgba(251, 191, 36, 0.65);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(251, 191, 36, 0.18),
+    0 12px 32px -14px rgba(245, 158, 11, 0.22),
+    0 3px 0 rgba(4, 10, 6, 0.65);
+}
+
+/* Tactile press-down buttons with crisp 2px active depression */
 .pixel-btn {
+  min-height: 44px;
   border-width: 1px;
   border-style: solid;
-  border-radius: 8px;
-  box-shadow: 0 2px 0 rgba(4, 10, 6, 0.65);
-  transition: transform 90ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 3px 0 rgba(4, 10, 6, 0.7);
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .pixel-btn:active:not(:disabled) {
-  transform: translateY(1.5px);
-  box-shadow: 0 0 0 rgba(4, 10, 6, 0.65);
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 0 rgba(4, 10, 6, 0.7);
 }
 
 .pixel-btn-green {
@@ -78,6 +125,10 @@
 
 .pixel-btn-green:hover:not(:disabled) {
   background-color: #34d399;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 18px -4px rgba(16, 185, 129, 0.5),
+    0 3px 0 rgba(4, 10, 6, 0.7);
 }
 
 .pixel-btn-amber {
@@ -88,6 +139,10 @@
 
 .pixel-btn-amber:hover:not(:disabled) {
   background-color: #fbbf24;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 18px -4px rgba(245, 158, 11, 0.5),
+    0 3px 0 rgba(4, 10, 6, 0.7);
 }
 
 .pixel-btn-red {
@@ -101,29 +156,44 @@
 }
 
 .pixel-btn-dark {
-  background-color: #16241b;
+  background-color: #15231a;
   border-color: rgba(255, 255, 255, 0.13);
   color: #e2e8f0;
 }
 
 .pixel-btn-dark:hover:not(:disabled) {
-  background-color: #1c2e22;
-  border-color: rgba(16, 185, 129, 0.45);
+  background-color: #1a2d21;
+  border-color: rgba(16, 185, 129, 0.48);
+  color: #ffffff;
+}
+
+/* Quiet outlined ghost button for secondary actions (Hint / Skip / Back) */
+.pixel-btn-ghost {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  box-shadow: none;
+}
+
+.pixel-btn-ghost:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.28);
   color: #ffffff;
 }
 
 /* Clean recessed stat readout box */
 .led-box {
-  background: #0b140e;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  background: #0b150f;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
-/* Smooth, understated micro-interactions */
+/* Micro-interactions & game feel animations */
 @keyframes cardSlideIn {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   100% {
     opacity: 1;
@@ -134,7 +204,7 @@
 @keyframes cardFlipIn {
   0% {
     opacity: 0;
-    transform: translateY(8px) scale(0.99);
+    transform: translateY(6px) scale(0.992);
   }
   100% {
     opacity: 1;
@@ -150,6 +220,35 @@
   80% { transform: translateX(3px); }
 }
 
+@keyframes correctPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+    border-color: rgba(16, 185, 129, 0.85);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes floatScore {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.98);
+  }
+}
+
 @keyframes streakPulse {
   0%, 100% {
     box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
@@ -162,7 +261,7 @@
 @keyframes popBadge {
   0% {
     opacity: 0;
-    transform: scale(0.94);
+    transform: scale(0.95);
   }
   100% {
     opacity: 1;
@@ -170,16 +269,35 @@
   }
 }
 
+@keyframes modalSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .animate-card-slide {
-  animation: cardSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cardSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-card-flip {
-  animation: cardFlipIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cardFlipIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-shake {
-  animation: wrongShake 0.32s ease-in-out both;
+  animation: wrongShake 0.25s ease-in-out both;
+}
+
+.animate-correct-pulse {
+  animation: correctPulse 0.55s ease-out both;
+}
+
+.animate-float-score {
+  animation: floatScore 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-streak-pulse {
@@ -187,5 +305,9 @@
 }
 
 .animate-pop {
-  animation: popBadge 0.22s ease-out both;
+  animation: popBadge 0.2s ease-out both;
+}
+
+.animate-modal-up {
+  animation: modalSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

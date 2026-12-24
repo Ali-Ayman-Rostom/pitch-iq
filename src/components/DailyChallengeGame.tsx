@@ -208,7 +208,24 @@ export function DailyChallengeGame({ onFinish }: DailyChallengeGameProps) {
       </div>
 
       {/* Round Card */}
-      <div key={roundIdx} className="pixel-card p-5 sm:p-7 animate-card-flip">
+      <div
+        key={roundIdx}
+        className={`pixel-card relative p-5 sm:p-7 animate-card-flip ${
+          answered && roundCorrect
+            ? 'animate-correct-pulse border-emerald-500/70'
+            : answered && !roundCorrect
+              ? 'animate-shake border-red-500/70'
+              : ''
+        }`}
+      >
+        {answered && roundCorrect && roundPoints > 0 && (
+          <div
+            aria-live="polite"
+            className="pointer-events-none absolute top-4 right-5 z-20 rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-1 font-mono-num text-sm font-extrabold text-emerald-300 animate-float-score"
+          >
+            +{roundPoints} pts
+          </div>
+        )}
         {/* ROUND 1: CAREER PATH */}
         {roundIdx === 0 && (
           <>

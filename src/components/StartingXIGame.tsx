@@ -434,11 +434,11 @@ export function StartingXIGame({ difficulty, league, onFinish }: StartingXIGameP
       {/* Focused Position Guess Modal with Instant Autocomplete */}
       {modalPlayer && !ended && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-xs sm:items-center sm:p-4"
           onClick={() => setModalSlotId(null)}
         >
           <div
-            className="pixel-card w-full max-w-md p-5 sm:p-6 animate-pop"
+            className="pixel-card w-full max-w-md rounded-b-none p-5 sm:rounded-xl sm:p-6 animate-modal-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-start justify-between gap-3">

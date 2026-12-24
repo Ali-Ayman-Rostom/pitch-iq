@@ -54,6 +54,12 @@ export function App() {
     });
   };
 
+  const handleCycleLeague = () => {
+    const order: LeagueFilter[] = ['all', 'world', 'egypt'];
+    const next = order[(order.indexOf(league) + 1) % order.length];
+    handleSelectLeague(next);
+  };
+
   const handleToggleMute = () => {
     setStats((prev) => {
       const next = { ...prev, muted: !prev.muted };
@@ -103,16 +109,22 @@ export function App() {
 
   return (
     <div className="stadium-bg relative flex min-h-screen flex-col text-slate-100">
+      {/* Subtle radial floodlight glow behind hero / active game card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-14 z-0 mx-auto h-[420px] max-w-4xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.12)_0%,rgba(245,158,11,0.04)_42%,transparent_72%)] blur-2xl"
+      />
+
       <Navbar
         activeMode={activeMode}
+        league={league}
+        onCycleLeague={handleCycleLeague}
         muted={stats.muted}
         onToggleMute={handleToggleMute}
         onGoHome={handleGoHome}
         onOpenTrophies={() => setTrophyOpen(true)}
         unlockedCount={stats.unlockedAchievements.length}
         totalAchievements={ACHIEVEMENTS.length}
-        bestStreak={stats.bestStreak}
-        totalGamesPlayed={stats.totalGamesPlayed}
       />
 
       <div className="relative z-20 flex-1">

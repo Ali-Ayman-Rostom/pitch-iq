@@ -219,10 +219,22 @@ export function CareerPathGame({ difficulty, league, onFinish }: CareerPathGameP
       {/* Main Question Card */}
       <div
         key={current.id}
-        className={`glass-card rounded-3xl p-5 sm:p-7 animate-card-flip ${
-          isAnswered && !isCorrectSelection ? 'animate-shake' : ''
+        className={`glass-card relative rounded-3xl p-5 sm:p-7 animate-card-flip ${
+          isAnswered && isCorrectSelection
+            ? 'animate-correct-pulse border-emerald-500/70'
+            : isAnswered && !isCorrectSelection
+              ? 'animate-shake border-red-500/70'
+              : ''
         }`}
       >
+        {isAnswered && isCorrectSelection && lastPoints !== null && lastPoints > 0 && (
+          <div
+            aria-live="polite"
+            className="pointer-events-none absolute top-4 right-5 z-20 rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-1 font-mono-num text-sm font-extrabold text-emerald-300 animate-float-score"
+          >
+            +{lastPoints} pts{streak >= 2 ? ` · 🔥${streak}` : ''}
+          </div>
+        )}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="text-[11px] font-bold tracking-widest text-emerald-400 uppercase">
@@ -237,7 +249,7 @@ export function CareerPathGame({ difficulty, league, onFinish }: CareerPathGameP
             type="button"
             onClick={handleUseHint}
             disabled={hintUsed || isAnswered}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer disabled:cursor-not-allowed ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition cursor-pointer disabled:cursor-not-allowed ${
               hintUsed
                 ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
                 : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-amber-500/40 hover:bg-amber-500/10 hover:text-amber-300 disabled:opacity-45'
